@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CompromissosRouteImport } from './routes/compromissos'
 import { Route as ContasRouteImport } from './routes/contas'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as MovimentacoesRouteImport } from './routes/movimentacoes'
 import { Route as PlanejamentoRouteImport } from './routes/planejamento'
 import { Route as RelatoriosRouteImport } from './routes/relatorios'
@@ -33,6 +34,11 @@ const CompromissosRoute = CompromissosRouteImport.update({
 const ContasRoute = ContasRouteImport.update({
   id: '/contas',
   path: '/contas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MovimentacoesRoute = MovimentacoesRouteImport.update({
@@ -75,6 +81,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/compromissos': typeof CompromissosRoute
   '/contas': typeof ContasRoute
+  '/login': typeof LoginRoute
   '/movimentacoes': typeof MovimentacoesRoute
   '/planejamento': typeof PlanejamentoRoute
   '/relatorios': typeof RelatoriosRoute
@@ -87,6 +94,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/compromissos': typeof CompromissosRoute
   '/contas': typeof ContasRoute
+  '/login': typeof LoginRoute
   '/movimentacoes': typeof MovimentacoesRoute
   '/planejamento': typeof PlanejamentoRoute
   '/relatorios': typeof RelatoriosRoute
@@ -100,6 +108,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/compromissos': typeof CompromissosRoute
   '/contas': typeof ContasRoute
+  '/login': typeof LoginRoute
   '/movimentacoes': typeof MovimentacoesRoute
   '/planejamento': typeof PlanejamentoRoute
   '/relatorios': typeof RelatoriosRoute
@@ -114,6 +123,7 @@ export interface FileRouteTypes {
     | '/'
     | '/compromissos'
     | '/contas'
+    | '/login'
     | '/movimentacoes'
     | '/planejamento'
     | '/relatorios'
@@ -126,6 +136,7 @@ export interface FileRouteTypes {
     | '/'
     | '/compromissos'
     | '/contas'
+    | '/login'
     | '/movimentacoes'
     | '/planejamento'
     | '/relatorios'
@@ -138,6 +149,7 @@ export interface FileRouteTypes {
     | '/'
     | '/compromissos'
     | '/contas'
+    | '/login'
     | '/movimentacoes'
     | '/planejamento'
     | '/relatorios'
@@ -151,6 +163,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CompromissosRoute: typeof CompromissosRoute
   ContasRoute: typeof ContasRoute
+  LoginRoute: typeof LoginRoute
   MovimentacoesRoute: typeof MovimentacoesRoute
   PlanejamentoRoute: typeof PlanejamentoRoute
   RelatoriosRoute: typeof RelatoriosRoute
@@ -181,6 +194,13 @@ declare module '@tanstack/react-router' {
       path: '/contas'
       fullPath: '/contas'
       preLoaderRoute: typeof ContasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/movimentacoes': {
@@ -239,6 +259,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CompromissosRoute: CompromissosRoute,
   ContasRoute: ContasRoute,
+  LoginRoute: LoginRoute,
   MovimentacoesRoute: MovimentacoesRoute,
   PlanejamentoRoute: PlanejamentoRoute,
   RelatoriosRoute: RelatoriosRoute,

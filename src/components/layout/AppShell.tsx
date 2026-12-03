@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
-import { Link, useRouterState } from "@tanstack/react-router";
-import { Plus, ArrowDownLeft, ArrowUpRight, Shuffle, PanelLeftClose, PanelLeft, Menu, ChevronsUpDown, Check, LayoutDashboard, PiggyBank, ArrowLeftRight, Sprout } from "lucide-react";
+import { Link, Navigate, useNavigate, useRouterState } from "@tanstack/react-router";
+import { Plus, ArrowDownLeft, ArrowUpRight, Shuffle, PanelLeftClose, PanelLeft, Menu, ChevronsUpDown, Check, LogOut, LayoutDashboard, PiggyBank, ArrowLeftRight, Sprout } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
@@ -64,7 +64,8 @@ function NavList({ compact, onNavigate }: { compact?: boolean; onNavigate?: () =
 }
 
 function ProfileSwitcher({ compact }: { compact?: boolean }) {
-  const { current, mode, setMode, users, setCurrent } = useUsers();
+  const { current, mode, setMode, users, setCurrent, signOut } = useUsers();
+  const navigate = useNavigate();
   const avatar = <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sand text-xs font-semibold text-sand-foreground">{initials(current.name)}</div>;
   const info = <div className="min-w-0 flex-1 text-left"><p className="truncate text-sm font-medium">{current.name}</p><p className="text-[11px] text-muted-foreground">{ROLE_LABEL[mode]}</p></div>;
   return (
@@ -88,6 +89,8 @@ function ProfileSwitcher({ compact }: { compact?: boolean }) {
         {users.filter((u) => u.active && u.id !== current.id).map((u) => (
           <DropdownMenuItem key={u.id} onClick={() => setCurrent(u.id)}>{u.name}</DropdownMenuItem>
         ))}
+        <DropdownMenuSeparator />
+        <DropdownMenuItem onClick={() => { signOut(); navigate({ to: "/login" }); }}><LogOut className="h-4 w-4" />Sair</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );
@@ -115,6 +118,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [moreOpen, setMoreOpen] = useState(false);
   const isActive = useIsActive();
   const path = useRouterState({ select: (s) => s.location.pathname });
+  const { signedIn } = useUsers();
 
   const actions: QuickActions = { newTransaction: (t = "despesa") => { setTxType(t); setTxOpen(true); }, distribute: () => setDistOpen(true) };
   const mobileTabs = [
@@ -122,6 +126,9 @@ export function AppShell({ children }: { children: ReactNode }) {
     { to: "/movimentacoes", label: "Movimentos", icon: ArrowLeftRight },
   ] as const;
   const mobileTabsRight = [{ to: "/potes", label: "Potes", icon: PiggyBank }] as const;
+
+  if (path === "/login") return <>{children}</>;
+  if (!signedIn) return <Navigate to="/login" replace />;
 
   return (
     <QuickCtx.Provider value={actions}>
