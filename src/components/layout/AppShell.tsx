@@ -127,7 +127,9 @@ export function AppShell({ children }: { children: ReactNode }) {
   ] as const;
   const mobileTabsRight = [{ to: "/potes", label: "Potes", icon: PiggyBank }] as const;
 
-  if (path === "/login") return <>{children}</>;
+  // Keep the provider around children even on /login: during the post-login navigation the
+  // router can render the next page before `path` updates.
+  if (path === "/login") return <QuickCtx.Provider value={actions}>{children}</QuickCtx.Provider>;
   if (!signedIn) return <Navigate to="/login" replace />;
 
   return (
